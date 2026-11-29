@@ -128,7 +128,13 @@ class Api
             return $this->getStatusCodeMessage(400);
         }
 
-        if (isset($data['access_token'])) {
+        $accessTokenRequired = in_array('access_token', $options['params'], true);
+
+        if ($accessTokenRequired || isset($data['access_token'])) {
+            if (! isset($data['access_token']) || ! is_string($data['access_token'])) {
+                return $this->getStatusCodeMessage(401);
+            }
+
             if (! isset($tokenData['hashed_access_token'])) {
                 return $this->getStatusCodeMessage(401);
             }
